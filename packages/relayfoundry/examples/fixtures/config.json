@@ -1,0 +1,11 @@
+{
+  "organization": "gencodiv",
+  "repos": ["gencodiv/patch-porter"],
+  "policy": {
+    "maxRuntimeMode": "auto-accept-edits",
+    "sandboxMode": "workspace-write",
+    "allowedWriteKinds": ["pr.comment", "pr.label"],
+    "maxWritesPerRun": 20
+  },
+  "maintenance": { "staleAfterDays": 14 }
+}

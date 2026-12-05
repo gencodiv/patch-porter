@@ -1,0 +1,61 @@
+name: RelayFoundry CI
+
+# The only CI the RelayFoundry fork needs. It builds and tests the
+# `@relayfoundry/core` extension package on a standard runner with no secrets
+# and no external side effects. All upstream workflows are gated to
+# `pingdotgg/t3code` and do not run here.
+
+on:
+  pull_request:
+    paths:
+      - "packages/relayfoundry/**"
+      - ".github/workflows/relayfoundry-ci.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "packages/relayfoundry/**"
+      - ".github/workflows/relayfoundry-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: relayfoundry-ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test + typecheck @relayfoundry/core
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node
+        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a # v4.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: packages/relayfoundry/package-lock.json
+
+      - name: Install
+        working-directory: packages/relayfoundry
+        run: npm ci
+
+      - name: Test
+        working-directory: packages/relayfoundry
+        run: npm test
+
+      - name: Build (strict typecheck)
+        working-directory: packages/relayfoundry
+        run: npm run build
+
+      - name: Runnable example
+        working-directory: packages/relayfoundry
+        run: npm run demo
+
+      - name: CLI smoke (supported entry point)
+        working-directory: packages/relayfoundry
+        run: npm run smoke

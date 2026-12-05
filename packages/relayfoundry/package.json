@@ -1,0 +1,42 @@
+{
+  "name": "@relayfoundry/core",
+  "version": "0.1.0",
+  "description": "RelayFoundry — PR management and daily-maintenance bots for the RelayFoundry fork of T3 Code (unofficial).",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "engines": {
+    "node": ">=22.6.0"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "patch-porter": "./bin/patch-porter.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --experimental-strip-types --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit",
+    "demo": "node --experimental-strip-types examples/demo.ts",
+    "cli": "node bin/patch-porter.mjs",
+    "smoke": "node --experimental-strip-types examples/cli-demo.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "5.7.3"
+  },
+  "keywords": [
+    "t3code",
+    "patch-porter",
+    "relayfoundry",
+    "pull-requests",
+    "maintenance",
+    "automation"
+  ]
+}
