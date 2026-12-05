@@ -48,17 +48,60 @@ interface RunState {
   completed: boolean;
 }
 
+/** Seed data used to reconstruct a scheduler from durable state. */
+export interface SchedulerSeed {
+  deliveries?: ReadonlyMap<string, string>;
+  runs?: ReadonlyMap<string, { checkpoints: ReadonlySet<string>; completed: boolean }>;
+}
+
+export interface SchedulerSnapshot {
+  deliveries: Record<string, string>;
+  runs: Record<string, { checkpoints: string[]; completed: boolean }>;
+}
+
 export class MaintenanceScheduler {
   private readonly sink: ActionSink;
   private readonly deliveries = new Map<string, string>();
   private readonly runs = new Map<string, RunState>();
 
-  constructor(sink: ActionSink) {
+  constructor(sink: ActionSink, seed?: SchedulerSeed) {
     this.sink = sink;
+    if (seed?.deliveries) {
+      for (const [k, v] of seed.deliveries) this.deliveries.set(k, v);
+    }
+    if (seed?.runs) {
+      for (const [k, v] of seed.runs) {
+        this.runs.set(k, {
+          steps: [],
+          checkpoints: new Set(v.checkpoints),
+          completed: v.completed,
+        });
+      }
+    }
   }
 
   register(runId: string, steps: MaintenanceStep[]): void {
+    const existing = this.runs.get(runId);
+    if (existing !== undefined) {
+      // Preserve durable checkpoints while (re)attaching this invocation's steps.
+      this.runs.set(runId, {
+        steps,
+        checkpoints: existing.checkpoints,
+        completed: existing.completed,
+      });
+      return;
+    }
     this.runs.set(runId, { steps, checkpoints: new Set(), completed: false });
+  }
+
+  /** Serialize deliveries + checkpoints for durable persistence. */
+  snapshot(): SchedulerSnapshot {
+    const deliveries: Record<string, string> = Object.fromEntries(this.deliveries);
+    const runs: Record<string, { checkpoints: string[]; completed: boolean }> = {};
+    for (const [id, run] of this.runs) {
+      runs[id] = { checkpoints: [...run.checkpoints], completed: run.completed };
+    }
+    return { deliveries, runs };
   }
 
   /**

@@ -1,0 +1,10 @@
+{
+  "action": "opened",
+  "repository": "gencodiv/patch-porter",
+  "number": 42,
+  "headSha": "1111111111111111111111111111111111111111",
+  "title": "fix: refresh dependencies",
+  "body": "DO NOT MERGE — wait for CI.",
+  "additions": 200,
+  "deletions": 3
+}

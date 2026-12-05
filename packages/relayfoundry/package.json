@@ -11,11 +11,21 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "bin": {
+    "patch-porter": "./bin/patch-porter.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "examples"
+  ],
   "scripts": {
     "test": "node --experimental-strip-types --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit",
-    "demo": "node --experimental-strip-types examples/demo.ts"
+    "demo": "node --experimental-strip-types examples/demo.ts",
+    "cli": "node bin/patch-porter.mjs",
+    "smoke": "node --experimental-strip-types examples/cli-demo.ts"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
@@ -23,6 +33,7 @@
   },
   "keywords": [
     "t3code",
+    "patch-porter",
     "relayfoundry",
     "pull-requests",
     "maintenance",

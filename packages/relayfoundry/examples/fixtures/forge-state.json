@@ -1,0 +1,36 @@
+{
+  "prs": {
+    "gencodiv/patch-porter#42": {
+      "repository": "gencodiv/patch-porter",
+      "number": 42,
+      "headSha": "1111111111111111111111111111111111111111",
+      "title": "fix: refresh dependencies",
+      "body": "Routine dependency refresh.",
+      "state": "open",
+      "updatedAt": "2026-12-05T00:00:00.000Z",
+      "labels": []
+    },
+    "gencodiv/patch-porter#99": {
+      "repository": "gencodiv/patch-porter",
+      "number": 99,
+      "headSha": "9999999999999999999999999999999999999999",
+      "title": "feat: stale PR",
+      "body": "",
+      "state": "open",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "labels": []
+    },
+    "gencodiv/patch-porter#100": {
+      "repository": "gencodiv/patch-porter",
+      "number": 100,
+      "headSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "chore: also stale",
+      "body": "",
+      "state": "open",
+      "updatedAt": "2026-01-02T00:00:00.000Z",
+      "labels": []
+    }
+  },
+  "writes": [],
+  "deletedBranches": []
+}

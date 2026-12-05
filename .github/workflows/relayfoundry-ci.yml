@@ -55,3 +55,7 @@ jobs:
       - name: Runnable example
         working-directory: packages/relayfoundry
         run: npm run demo
+
+      - name: CLI smoke (supported entry point)
+        working-directory: packages/relayfoundry
+        run: npm run smoke
