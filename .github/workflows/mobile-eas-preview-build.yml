@@ -180,7 +180,7 @@ jobs:
   record:
     name: Record build
     needs: [android, ios]
-    if: github.repository == 'pingdotgg/t3code' && (${{ !cancelled() && (needs.android.outputs.record != '' || needs.ios.outputs.record != '') }})
+    if: github.repository == 'pingdotgg/t3code'
     runs-on: blacksmith-2vcpu-ubuntu-2404
     timeout-minutes: 5
     permissions:
