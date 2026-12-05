@@ -2261,6 +2261,65 @@ index e0e8bc31b66e9a6494dc6d9c4e5f993fc0770987..34a2797d2e975aabd32d2edcabeb6da3
      }
    }
  
+diff --git a/android/src/main/java/com/margelo/nitro/renderer/HybridWindow.kt b/android/src/main/java/com/margelo/nitro/renderer/HybridWindow.kt
+index af9c2606c0fcecf35d4631ece96585a928b5faf7..3db6872bcd7de7cc3770b90014b30687da9bb5b1 100644
+--- a/android/src/main/java/com/margelo/nitro/renderer/HybridWindow.kt
++++ b/android/src/main/java/com/margelo/nitro/renderer/HybridWindow.kt
+@@ -26,24 +26,45 @@ private constructor(
+     isSplashScreenHeld = false
+   }
+ 
++  private var diagnosticCalls = 0
++
+   fun shouldKeepSplashScreen(): Boolean {
+     if (isSplashScreenHeld) return true
+     val view = controller.rootState.view
+-    if (view.isAttachedToWindow == false || view.isLaidOut == false) return true
+-    return hasPendingLayout(view)
++    if (view.isAttachedToWindow == false || view.isLaidOut == false) {
++      if (diagnosticCalls++ % 30 == 0)
++        android.util.Log.w("NitroSplash", "root attached=${view.isAttachedToWindow} laidOut=${view.isLaidOut}")
++      return true
++    }
++    val pending = findPendingLayout(view)
++    if (pending != null && diagnosticCalls++ % 30 == 0) {
++      val path = StringBuilder()
++      var current: View? = pending
++      while (current != null) {
++        val shell = current is NitroViewGroup && current.hasPendingLayout
++        path.append(current.javaClass.name).append('@').append(Integer.toHexString(System.identityHashCode(current)))
++          .append("[vis=").append(current.visibility).append(" req=").append(current.isLayoutRequested)
++          .append(" shell=").append(shell).append(" laidOut=").append(current.isLaidOut)
++          .append(" attached=").append(current.isAttachedToWindow)
++          .append(' ').append(current.width).append('x').append(current.height).append("] < ")
++        current = current.parent as? View
++      }
++      android.util.Log.w("NitroSplash", "pending: $path")
++    }
++    return pending != null
+   }
+ 
+-  private fun hasPendingLayout(view: View): Boolean {
+-    if (view.visibility == View.GONE) return false
+-    if (view.isLayoutRequested) return true
+-    if (view is NitroViewGroup && view.hasPendingLayout) return true
++  private fun findPendingLayout(view: View): View? {
++    if (view.visibility == View.GONE) return null
++    if (view.isLayoutRequested) return view
++    if (view is NitroViewGroup && view.hasPendingLayout) return view
+     if (view is ViewGroup) {
+       for (index in 0 until view.childCount) {
+-        val child = view.getChildAt(index)
+-        if (hasPendingLayout(child)) return true
++        val found = findPendingLayout(view.getChildAt(index))
++        if (found != null) return found
+       }
+     }
+-    return false
++    return null
+   }
+ 
+   override fun makeKeyAndVisible() {
 diff --git a/android/src/main/java/com/margelo/nitro/renderer/TextMeasurement.kt b/android/src/main/java/com/margelo/nitro/renderer/TextMeasurement.kt
 index d465380c57630e4480d2844a2f46eded33b1f394..db95a4d6bbea3dd1064d7c64dc4de0837de4cbc0 100644
 --- a/android/src/main/java/com/margelo/nitro/renderer/TextMeasurement.kt
