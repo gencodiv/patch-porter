@@ -1,29 +1,50 @@
+<!-- ═══════════════════════════════════════════════════════════════════════
+     RelayFoundry is an UNOFFICIAL fork of T3 Code (pingdotgg/t3code).
+     It is NOT affiliated with, endorsed by, or maintained by T3 Tools, Inc.
+     See RELAYFOUNDRY.md and TRADEMARK.md before distributing or rebranding.
+     ═══════════════════════════════════════════════════════════════════════ -->
+
 <p align="center">
-  <a href="https://t3.codes">
-    <img src="./assets/prod/t3-black-web-icon-192x192.png" width="80" height="80" alt="T3 Code logo" />
+  <a href="https://github.com/gencodiv/relayfoundry">
+    <img src="./assets/relayfoundry-icon.svg" width="80" height="80" alt="RelayFoundry logo" />
   </a>
 </p>
 
-<h1 align="center">T3 Code</h1>
-
-<p align="center">The open-source control plane for coding agents.</p>
+<h1 align="center">RelayFoundry</h1>
 
 <p align="center">
-  <a href="https://t3.codes/download"><strong>Download</strong></a> ·
-  <a href="https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824">iOS</a> ·
-  <a href="https://play.google.com/store/apps/details?id=com.t3tools.t3code">Android</a> ·
-  <a href="https://app.t3.codes">Web</a> ·
-  <a href="./docs/README.md">Docs</a> ·
-  <a href="https://discord.gg/jn4EGJjrvv">Discord</a>
+  An <strong>unofficial fork</strong> of <a href="https://github.com/pingdotgg/t3code">T3 Code</a> — the open-source control plane for coding agents —
+  adding PR management and daily-maintenance bots.
 </p>
 
 <p align="center">
-  <a href="https://t3.codes">
-    <img src="./.github/readme/hero.webp" width="100%" alt="T3 Code on desktop with a finished Claude thread, next to the phone app asking to approve a command from Codex" />
-  </a>
+  <strong>RelayFoundry is not affiliated with, endorsed by, or maintained by T3 Tools, Inc.</strong>
+  T3 Code, T3 Connect, and T3 Tools are trademarks of T3 Tools, Inc. See
+  <a href="./RELAYFOUNDRY.md">RELAYFOUNDRY.md</a> and
+  <a href="./TRADEMARK.md">TRADEMARK.md</a>.
 </p>
+
+<p align="center">
+  <a href="./packages/relayfoundry"><strong>RelayFoundry additions</strong></a> ·
+  <a href="./docs/README.md">Upstream docs</a>
+</p>
+
+<hr/>
+
+<!-- Everything below is the upstream T3 Code README, preserved with its
+     history and notices. RelayFoundry-specific content lives in
+     RELAYFOUNDRY.md, docs/relayfoundry/, and packages/relayfoundry/. -->
 
 T3 Code runs the coding agents on your machine and gives them one fast interface. Start a thread at your desk, then approve the next step from your phone.
+
+## RelayFoundry (this fork)
+
+RelayFoundry adds two capabilities on top of the upstream T3 Code source:
+
+- **PR management** — stale-head rejection and idempotent PR lifecycle/review/merge writes, bounded by an operator-set policy. See [`packages/relayfoundry`](./packages/relayfoundry).
+- **Daily maintenance bots** — delivery-deduped, checkpoint/resumable automation that runs through T3 Code's durable workflows and scheduled tasks.
+
+Everything RelayFoundry adds lives in `packages/relayfoundry` and `docs/relayfoundry`. The upstream server core is otherwise unmodified. See [`RELAYFOUNDRY.md`](./RELAYFOUNDRY.md) for the full unofficial notice, upstream-vs-new summary, and the corrected upstream analysis.
 
 It works with Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx, and any [ACP](./docs/user/providers-acp.md) agent. If an agent is set up on your computer, T3 Code can control it.
 
