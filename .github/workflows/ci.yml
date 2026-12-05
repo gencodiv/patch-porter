@@ -1,10 +1,11 @@
 name: CI
 
+# RelayFoundry (a fork) does not run the full upstream monorepo CI
+# automatically: it needs upstream-only self-hosted runners and secrets, and
+# the fork's necessary CI lives in relayfoundry-ci.yml. Keep this workflow for
+# manual upstream-style runs only.
 on:
-  pull_request:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 permissions:
   contents: read
